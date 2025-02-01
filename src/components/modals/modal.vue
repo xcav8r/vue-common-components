@@ -1,9 +1,6 @@
 <template>
   <div ref="modal" class="modal fade" tabindex="-1" role="dialog">
-    <div
-      class="modal-dialog modal-dialog-centered modal-dialog-scrollable"
-      role="document"
-    >
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
       <div class="modal-content">
         <div class="modal-header" :class="{ 'text-center': centerTitle }">
           <button
@@ -16,25 +13,17 @@
           >
             <span aria-hidden="true">&times;</span>
           </button>
-          <h4 class="modal-title">{{ dialogTitle }}</h4>
+          <slot name="header">
+            <h4 class="modal-title">{{ dialogTitle }}</h4>
+          </slot>
         </div>
         <div class="modal-body">
-          <div
-            v-bind="$attrs"
-            :class="{ 'text-start': !centerContent }"
-            v-if="!!message"
-            v-html="message"
-          ></div>
+          <div v-bind="$attrs" :class="{ 'text-start': !centerContent }" v-if="!!message" v-html="message"></div>
           <slot></slot>
         </div>
         <div class="modal-footer" v-if="showFooter">
           <slot name="footer">
-            <Buttons
-              v-bind="$props"
-              small
-              @submit="onSubmit"
-              @cancel="onCancel"
-            />
+            <v-buttons v-bind="$props" small @submit="onSubmit" @cancel="onCancel" />
           </slot>
         </div>
       </div>
@@ -44,19 +33,16 @@
 
 <script lang="ts">
 import { computed, ref, onMounted } from 'vue';
-import Buttons from '../inputs/cancel-submit-buttons.vue';
+import VButtons from '../inputs/submit-cancel-buttons.vue';
 import { getModalActions } from '../../models/modal-actions';
-import {
-  cancelSubmitEventNames,
-  getCancelSubmitEmits,
-} from '../../models/cancel-submit';
+import { cancelSubmitEventNames, getCancelSubmitEmits } from '../../models/cancel-submit';
 import { getModalProps } from '../../models/modal';
 
 const emits = getCancelSubmitEmits();
 const props = getModalProps();
 
 export default {
-  components: { Buttons },
+  components: { VButtons },
   emits,
   props,
   setup(props, { emit }) {
@@ -66,9 +52,7 @@ export default {
     const capitalize = (val: string | undefined) => {
       if (!!val) {
         const vals = val.split(' ');
-        return vals
-          .map(x => x.substring(0, 1).toUpperCase() + x.substring(1))
-          .join(' ');
+        return vals.map(x => x.substring(0, 1).toUpperCase() + x.substring(1)).join(' ');
       }
       return '';
     };

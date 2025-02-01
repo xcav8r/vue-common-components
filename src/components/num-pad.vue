@@ -9,22 +9,14 @@
     <div class="number number-3" @click="onSelectNumber('3')">3</div>
     <div class="number number-2" @click="onSelectNumber('2')">2</div>
     <div class="number number-1" @click="onSelectNumber('1')">1</div>
-    <div
-      class="number spacer"
-      :class="{ disabled: clearDisabled || !showClear }"
-    >
+    <div class="number spacer" :class="{ disabled: clearDisabled || !showClear }">
       <div v-if="showClear" @click="onClear()">
         <i class="fas fa-trash-alt fa-lg"></i>
       </div>
     </div>
     <div class="number number-0" @click="onSelectNumber('0')">0</div>
-    <div
-      class="number spacer"
-      :class="{ disabled: submitDisabled || !showSubmit }"
-    >
-      <div v-if="showSubmit" @click="onSubmit()">
-        {{ enterText }}<i :class="submitIcon" v-if="!enterText"></i>
-      </div>
+    <div class="number spacer" :class="{ disabled: submitDisabled || !showSubmit }">
+      <div v-if="showSubmit" @click="onSubmit()">{{ enterText }}<i :class="submitIcon" v-if="!enterText"></i></div>
     </div>
   </div>
 </template>
@@ -58,7 +50,7 @@ export default {
       default: false,
     },
   },
-  setup(props, { emit }) {
+  setup(_, { emit }) {
     const onSelectNumber = (num: any) => {
       emit('number-selected', num.toString());
     };

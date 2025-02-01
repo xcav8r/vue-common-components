@@ -1,11 +1,5 @@
 <template>
-  <div
-    class="toast bg-secondary text-white"
-    ref="toastRef"
-    role="alert"
-    aria-live="assertive"
-    aria-atomic="true"
-  >
+  <div class="toast bg-secondary text-white" ref="toastRef" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="toast-header">
       <i :class="icon" v-if="!!icon"></i>
       <strong class="me-auto">{{ title }}</strong>

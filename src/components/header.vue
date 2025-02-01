@@ -1,10 +1,6 @@
 <template>
   <div class="app-header">
-    <back-button
-      :pad-top="padTopBack"
-      v-show="!hideBack"
-      @back="onBack($event)"
-    ></back-button>
+    <v-back-button :pad-top="padTopBack" v-show="!hideBack" @back="onBack($event)" />
     <div v-if="hideBack" style="width: 86.328px">&nbsp;</div>
     <h1 class="title" @click="onTitleClick()">{{ title }}</h1>
     <img v-if="!!logo" class="logo" :src="logo" @click="onLogoClick()" />
@@ -13,10 +9,10 @@
 </template>
 
 <script lang="ts">
-import BackButton from './back-button.vue';
+import VBackButton from './back-button.vue';
 
 export default {
-  components: { BackButton },
+  components: { VBackButton },
   emits: ['back', 'title-click', 'logo-click'],
   props: {
     title: String,

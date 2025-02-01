@@ -2,18 +2,18 @@
   <Modal ref="modal" v-bind="{ ...$props, ...$attrs }">
     <template v-slot:default>
       <form class="m-3">
-        <text-input
+        <v-text-input
           ref="textInput"
           v-model="inputText"
           :type="type"
           :label="label"
           :placeholder="placeholder"
           @keydown.enter="onSubmit"
-        ></text-input>
+        />
       </form>
     </template>
     <template v-slot:footer>
-      <Buttons v-bind="$props" @submit="onSubmit" @cancel="onCancel" />
+      <v-buttons v-bind="$props" @submit="onSubmit" @cancel="onCancel" />
     </template>
   </Modal>
 </template>
@@ -21,19 +21,16 @@
 <script lang="ts">
 import { ref } from 'vue';
 import Modal from './modal.vue';
-import TextInput from '../inputs/text-input.vue';
-import Buttons from '../inputs/cancel-submit-buttons.vue';
+import VTextInput from '../inputs/text-input.vue';
+import VButtons from '../inputs/submit-cancel-buttons.vue';
 import { getInputModalProps } from '../../models/input-modal';
-import {
-  cancelSubmitEventNames,
-  getCancelSubmitEmits,
-} from '../../models/cancel-submit';
+import { cancelSubmitEventNames, getCancelSubmitEmits } from '../../models/cancel-submit';
 
 const emits = getCancelSubmitEmits();
 const props = getInputModalProps();
 
 export default {
-  components: { Modal, TextInput, Buttons },
+  components: { Modal, VTextInput, VButtons },
   emits,
   props,
   setup(props, { emit }) {

@@ -1,12 +1,7 @@
 <template>
   <div class="enter-amount">
-    <text-input
-      :flush="flush"
-      type="number"
-      :label="label"
-      v-model="amount"
-    ></text-input>
-    <num-pad
+    <v-text-input :flush="flush" type="number" :label="label" v-model="amount" />
+    <v-num-pad
       show-submit
       show-clear
       :submit-disabled="!Number(amount)"
@@ -14,17 +9,17 @@
       @number-selected="onEnterNumber($event)"
       @submit="onChanged()"
       @clear="amount = '0'"
-    ></num-pad>
+    />
   </div>
 </template>
 
 <script lang="ts">
 import { ref } from 'vue';
-import TextInput from './inputs/text-input.vue';
-import NumPad from './num-pad.vue';
+import VTextInput from './inputs/text-input.vue';
+import VNumPad from './num-pad.vue';
 
 export default {
-  components: { TextInput, NumPad },
+  components: { VTextInput, VNumPad },
   emits: ['changed'],
   props: {
     enterText: {
@@ -63,8 +58,7 @@ export default {
 @import '../styles/variables';
 
 .enter-amount {
-  .input-group:not(.has-validation)
-    > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu) {
+  .input-group:not(.has-validation) > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu) {
     border-bottom-left-radius: 0;
     font-size: 1.25rem;
     flex-basis: 33.5%;
@@ -73,7 +67,9 @@ export default {
     }
   }
   .input-group
-    > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(
+      .invalid-feedback
+    ) {
     border-bottom-right-radius: 0;
     text-align: right;
     font-weight: bold;

@@ -1,15 +1,13 @@
-import { Ref, getCurrentInstance } from 'vue';
+import { Ref } from 'vue';
+import { Modal } from 'bootstrap';
 
 export const getModalActions = (showClose: boolean, ref?: Ref) => {
-  const bootstrap =
-    getCurrentInstance()?.appContext.config.globalProperties.bootstrap;
   const createModal = () =>
-    new bootstrap.Modal(ref?.value, {
+    new Modal(ref?.value, {
       backdrop: 'static',
       keyboard: showClose,
     });
-  const getOrCreateModal = () =>
-    bootstrap.Modal.getInstance(ref?.value) || createModal();
+  const getOrCreateModal = () => Modal.getInstance(ref?.value) || createModal();
 
   const open = () => getOrCreateModal()?.show();
   const close = () => getOrCreateModal()?.hide();
