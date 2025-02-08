@@ -20,13 +20,14 @@
 
 <script lang="ts">
 import { ref } from 'vue';
+import { useEventBus } from '@/composables/use-event-bus';
+import { getInputModalProps } from '@/models/input-modal';
+import { submitCancelEventNames, getSubmitCancelEmits } from '@/models/submit-cancel';
+import VButtons from '@/components/buttons/submit-cancel-buttons.vue';
+import VTextInput from '@/components/inputs/text-input.vue';
 import Modal from './modal.vue';
-import VTextInput from '../inputs/text-input.vue';
-import VButtons from '../inputs/submit-cancel-buttons.vue';
-import { getInputModalProps } from '../../models/input-modal';
-import { cancelSubmitEventNames, getCancelSubmitEmits } from '../../models/cancel-submit';
 
-const emits = getCancelSubmitEmits();
+const emits = getSubmitCancelEmits();
 const props = getInputModalProps();
 
 export default {
@@ -38,6 +39,7 @@ export default {
     const modal = ref<any>(null);
     const textInput = ref<any>(null);
 
+    const { emit: busEmit } = useEventBus();
     const open = () => {
       modal.value?.open();
       setTimeout(() => textInput.value?.focus(), 500);
@@ -50,11 +52,17 @@ export default {
     };
     const onCancel = () => {
       close();
-      emit(cancelSubmitEventNames.cancel);
+      emit(submitCancelEventNames.cancel);
+      if (!!props.cancelEvent) {
+        busEmit(props.cancelEvent);
+      }
     };
     const onSubmit = () => {
       const val = close();
-      emit(cancelSubmitEventNames.submit, val);
+      emit(submitCancelEventNames.submit, val);
+      if (!!props.submitEvent) {
+        busEmit(props.submitEvent, val);
+      }
     };
     return { open, close, onCancel, onSubmit, inputText, modal, textInput };
   },

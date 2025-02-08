@@ -50,20 +50,20 @@ const transitionName = computed(() => {
 </script>
 
 <style lang="scss">
-.slide-in-out-left-enter-active,
-.slide-in-out-right-enter-active,
-.slide-in-out-left-leave-active,
-.slide-in-out-right-leave-active,
 .slide-vert-in-out-bottom-enter-active,
 .slide-vert-in-out-top-enter-active,
 .slide-vert-in-out-bottom-leave-active,
 .slide-vert-in-out-top-leave-active,
 .slide-vert-in-out-bottom-x-enter-active,
 .slide-vert-in-out-top-x-enter-active,
-.slide-in-out-right-x-enter-active,
-.slide-in-out-left-x-enter-active,
 .slide-vert-in-out-bottom-x-leave-active,
 .slide-vert-in-out-top-x-leave-active,
+.slide-in-out-left-enter-active,
+.slide-in-out-right-enter-active,
+.slide-in-out-left-leave-active,
+.slide-in-out-right-leave-active,
+.slide-in-out-right-x-enter-active,
+.slide-in-out-left-x-enter-active,
 .slide-in-out-right-x-leave-active,
 .slide-in-out-left-x-leave-active {
   transition: all ease-in-out;

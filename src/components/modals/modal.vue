@@ -4,11 +4,11 @@
       <div class="modal-content">
         <div class="modal-header" :class="{ 'text-center': centerTitle }">
           <button
+            v-if="showClose"
             type="button"
             class="close"
             data-dismiss="modal"
             aria-label="Close"
-            v-if="showClose"
             @click="onCancel()"
           >
             <span aria-hidden="true">&times;</span>
@@ -23,7 +23,7 @@
         </div>
         <div class="modal-footer" v-if="showFooter">
           <slot name="footer">
-            <v-buttons v-bind="$props" small @submit="onSubmit" @cancel="onCancel" />
+            <v-buttons v-bind="$props" small @submit="onSubmit()" @cancel="onCancel()" />
           </slot>
         </div>
       </div>
@@ -33,12 +33,12 @@
 
 <script lang="ts">
 import { computed, ref, onMounted } from 'vue';
-import VButtons from '../inputs/submit-cancel-buttons.vue';
-import { getModalActions } from '../../models/modal-actions';
-import { cancelSubmitEventNames, getCancelSubmitEmits } from '../../models/cancel-submit';
-import { getModalProps } from '../../models/modal';
+import { getModalProps } from '@/models/modal';
+import { getModalActions } from '@/models/modal-actions';
+import VButtons from '@/components/buttons/submit-cancel-buttons.vue';
+import { submitCancelEventNames, getSubmitCancelEmits } from '@/models/submit-cancel';
 
-const emits = getCancelSubmitEmits();
+const emits = getSubmitCancelEmits();
 const props = getModalProps();
 
 export default {
@@ -64,15 +64,15 @@ export default {
       close.value = actions.close;
     });
 
-    const showFooter = computed(() => props.showCancel || props.showSubmit);
+    const showFooter = computed(() => !props.hideCancel || !props.hideSubmit);
     const dialogTitle = computed(() => props.title || dialogType.value);
     const onCancel = () => {
       close.value();
-      emit(cancelSubmitEventNames.cancel);
+      emit(submitCancelEventNames.cancel);
     };
     const onSubmit = () => {
       close.value();
-      emit(cancelSubmitEventNames.submit);
+      emit(submitCancelEventNames.submit);
     };
     return {
       open,

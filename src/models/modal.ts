@@ -1,4 +1,4 @@
-import { getCancelSubmitProps } from './cancel-submit';
+import { getSubmitCancelProps } from './submit-cancel';
 
 export const getModalProps = () => ({
   title: String,
@@ -16,5 +16,5 @@ export const getModalProps = () => ({
     default: () => false,
   },
   dialogType: String,
-  ...getCancelSubmitProps(),
+  ...getSubmitCancelProps(),
 });

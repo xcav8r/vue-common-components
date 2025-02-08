@@ -12,4 +12,6 @@ export const getInputModalProps = () => ({
     type: String,
     default: 'text',
   },
+  submitEvent: String,
+  cancelEvent: String,
 });

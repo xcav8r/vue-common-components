@@ -10,13 +10,7 @@
       <i :class="icon"></i>
     </button>
 
-    <button
-      type="button"
-      class="btn btn-fab"
-      :class="getBtnClass()"
-      @click="toggleBtn()"
-      v-if="hAction || vAction"
-    >
+    <button type="button" class="btn btn-fab" :class="getBtnClass()" @click="toggleBtn()" v-if="hAction || vAction">
       <i class="fas fa-ellipsis-h" v-if="showEllipsis"></i>
       <i class="fas fa-times" v-if="showClose"></i>
     </button>
@@ -36,7 +30,7 @@
 
 <script lang="ts">
 import { computed, ref } from 'vue';
-import { getActionFabEmits, getActionFabProps } from '../models/action-fab';
+import { getActionFabEmits, getActionFabProps } from '@/models/action-fab';
 
 const emits = getActionFabEmits();
 const props = getActionFabProps();
@@ -47,15 +41,8 @@ export default {
   setup(props, { emit }) {
     const actionHon = ref(false);
     const actionVon = ref(false);
-    const showEllipsis = computed(
-      () =>
-        (props.hAction && !actionHon.value) ||
-        (props.vAction && !actionVon.value)
-    );
-    const showClose = computed(
-      () =>
-        (props.hAction && actionHon.value) || (props.vAction && actionVon.value)
-    );
+    const showEllipsis = computed(() => (props.hAction && !actionHon.value) || (props.vAction && !actionVon.value));
+    const showClose = computed(() => (props.hAction && actionHon.value) || (props.vAction && actionVon.value));
     const subItems = computed(() => {
       if (!actionHon.value && !actionVon.value) return [];
       return props.items || [];

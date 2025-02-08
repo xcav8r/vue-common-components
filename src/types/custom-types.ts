@@ -3,6 +3,9 @@ export type ListItem = {
   disabled?: boolean;
   clickable?: boolean;
 };
+export type TabMap = {
+  [key: string]: TabItem;
+};
 export type TabItem = {
   key: string;
   label: string;

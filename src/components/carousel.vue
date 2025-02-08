@@ -21,28 +21,19 @@
   </div>
 </template>
 
-<script lang="ts">
-import { useSlots } from 'vue';
+<script setup lang="ts">
+import { computed, onMounted, useSlots } from 'vue';
 import { Carousel } from 'bootstrap';
 import { useIds } from '@/composables/use-ids';
+import VNodes from './v-nodes';
 
 const { getId } = useIds();
+const id = getId('carousel');
 
-export default {
-  name: 'VCarousel',
-  components: {
-    VNodes: (props: any) => {
-      return props.vnodes;
-    },
-  },
-  mounted() {
-    new Carousel('#' + this.id);
-  },
-  data() {
-    return {
-      id: getId('carousel'),
-      defaultSlots: (useSlots().default?.call(this) as any) || [],
-    };
-  },
-};
+onMounted(() => {
+  new Carousel('#' + id);
+});
+
+const slots: any = useSlots();
+const defaultSlots = computed(() => slots.default?.call(this) || []);
 </script>

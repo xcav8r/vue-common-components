@@ -18,7 +18,7 @@
 <script setup lang="ts">
 import { computed, PropType } from 'vue';
 import { TabItem } from '@/types/custom-types';
-import { useIds } from '../composables/use-ids';
+import { useIds } from '@/composables/use-ids';
 
 const { getId } = useIds();
 

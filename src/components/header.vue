@@ -9,7 +9,7 @@
 </template>
 
 <script lang="ts">
-import VBackButton from './back-button.vue';
+import VBackButton from '@/components/buttons/back-button.vue';
 
 export default {
   components: { VBackButton },

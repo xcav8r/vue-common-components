@@ -23,10 +23,10 @@
       <li v-for="option of options" :key="option.key">
         <hr class="dropdown-divider" v-if="option.separator" />
         <a
+        v-else
           class="dropdown-item"
-          :disabled="isDisabled(option)"
           href="#"
-          v-else
+          :disabled="isDisabled(option)"
           @click="emit('option-selected', option)"
           >{{ option.text }}</a
         >

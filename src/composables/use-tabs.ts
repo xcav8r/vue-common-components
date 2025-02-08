@@ -1,7 +1,27 @@
-import { TabItem } from '@/types/custom-types';
+import { TabItem, TabMap } from '@/types/custom-types';
 import { computed, ref, nextTick } from 'vue';
 
-export const useTabs = (initialTab: number) => {
+const getTabsFromMap = (tabMap: TabMap) => {
+  const tabs = Object.keys(tabMap).map(x => tabMap[x]);
+  tabs.sort((a, b) => (a.tab > b.tab ? 1 : a.tab < b.tab ? -1 : 0));
+  return tabs;
+};
+
+export const useTabMap = (tabMap: TabMap) => {
+  const localGetTabsFromMap = () => getTabsFromMap(tabMap);
+  return { getTabsFromMap: localGetTabsFromMap };
+};
+
+export const useTabs = (initialTabOrTabMap: number | TabMap) => {
+  let initialTab = typeof initialTabOrTabMap === 'number' ? initialTabOrTabMap : 999;
+  if (typeof initialTabOrTabMap === 'object') {
+    for (const key in initialTabOrTabMap) {
+      const t = initialTabOrTabMap[key];
+      if (t.tab >= 0 && t.tab < initialTab) {
+        initialTab = t.tab;
+      }
+    }
+  }
   const tabRef = ref(initialTab);
   const currentTab = computed({
     get() {
@@ -28,12 +48,6 @@ export const useTabs = (initialTab: number) => {
       label,
       disabled,
     };
-  };
-
-  const getTabsFromMap = (tabMap: { [key: string]: TabItem }) => {
-    const tabs = Object.keys(tabMap).map(x => tabMap[x]);
-    tabs.sort((a, b) => (a.tab > b.tab ? 1 : a.tab < b.tab ? -1 : 0));
-    return tabs;
   };
 
   return {

@@ -124,6 +124,8 @@ defineExpose({ focus, blur });
 </script>
 
 <style lang="scss">
+@import '../../styles/mixins';
+
 .text-input {
   &.input-group.text-start,
   &.form-floating.text-start {
@@ -162,6 +164,9 @@ defineExpose({ focus, blur });
         opacity: 0.8;
       }
     }
+  }
+  label.input-group-text {
+    @include noTextSelect();
   }
 }
 </style>

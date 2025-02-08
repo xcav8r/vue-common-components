@@ -13,38 +13,25 @@
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
+import { computed, ref, useSlots } from 'vue';
 import VExpander from './expander.vue';
-import { useSlots } from 'vue';
+import VNodes from './v-nodes';
 
-export default {
-  name: 'VAccordion',
-  components: {
-    VExpander,
-    VNodes: (props: any) => {
-      return props.vnodes;
-    },
-  },
-  data() {
-    return {
-      refs: {} as { [key: number]: { expand: () => void; collapse: () => void } },
-      defaultSlots: (useSlots().default?.call(this) as any) || [],
-    };
-  },
-  methods: {
-    getHeader(obj: any, ix: number) {
-      const defaultHeader = 'Item ' + (ix + 1).toString();
-      const props: any = obj?.props || { ['data-header']: defaultHeader };
-      return props['data-header'] || defaultHeader;
-    },
-    onExpanded(ix: number) {
-      for (const key in this.refs) {
-        if (Number(key) !== ix) {
-          this.refs[key].collapse();
-        }
-      }
-    },
-  },
+const refs = ref<{ [key: number]: { expand: () => void; collapse: () => void; } }>({});
+const slots: any = useSlots();
+const defaultSlots = computed(() => slots.default?.call(this) || []);
+const getHeader = (obj: any, ix: number) => {
+  const defaultHeader = 'Item ' + (ix + 1).toString();
+  const props: any = obj?.props || { ['data-header']: defaultHeader };
+  return props['data-header'] || defaultHeader;
+};
+const onExpanded = (ix: number) => {
+  for (const key in refs.value) {
+    if (Number(key) !== ix) {
+      refs.value[key].collapse();
+    }
+  }
 };
 </script>
 

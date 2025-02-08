@@ -98,6 +98,8 @@ defineExpose({ focus, blur });
 </script>
 
 <style lang="scss">
+@import '../../styles/mixins';
+
 .textarea-input {
   &.input-group.text-start,
   &.form-floating.text-start {
@@ -127,6 +129,9 @@ defineExpose({ focus, blur });
         top: -15px;
       }
     }
+  }
+  label.input-group-text {
+    @include noTextSelect();
   }
 }
 </style>

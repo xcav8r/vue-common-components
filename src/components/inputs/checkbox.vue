@@ -75,12 +75,17 @@ onMounted(() => {
 </script>
 
 <style lang="scss">
+@import '../../styles/mixins';
+
 .form-check {
   &:not(.disabled) {
     input.form-check-input,
     label.form-check-label {
       cursor: pointer;
     }
+  }
+  label.form-check-label {
+    @include noTextSelect();
   }
 }
 </style>

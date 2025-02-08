@@ -79,6 +79,9 @@ const onItemSelected = (e: any) => {
 </script>
 
 <style lang="scss">
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
 .dropdown {
   &:hover:not(.disabled):not(:disabled) {
     cursor: pointer;
@@ -119,7 +122,6 @@ const onItemSelected = (e: any) => {
   &.empty {
     .form-select {
       font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.6);
       .dropdown-option {
         font-size: 1rem;
       }
@@ -128,8 +130,11 @@ const onItemSelected = (e: any) => {
   .form-select {
     .default-option-text {
       font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.6) !important;
+      opacity: 0.6;
     }
+  }
+  label.input-group-text {
+    @include noTextSelect();
   }
 }
 </style>
