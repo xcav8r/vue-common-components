@@ -1,7 +1,7 @@
 <template>
   <div class="modal-playground">
     <v-button @click="showModal()">Show Modal</v-button>
-    <v-button @click="showInputModal()">Show Input Modal</v-button>
+    <v-button class="ms-3" @click="showInputModal()">Show Input Modal</v-button>
     <v-modal ref="modalRef" title="Test Modal">
       <p>
         Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporis voluptatibus omnis eius quo, perferendis nisi
@@ -29,7 +29,7 @@
         officia magna sunt minim duis cillum fugiat non sint dolor et.
       </p>
     </v-input-modal>
-    <p>Value from input modal: {{ inputModalValue }}</p>
+    <p class="mt-3">Value from input modal: {{ inputModalValue }}</p>
   </div>
 </template>
 

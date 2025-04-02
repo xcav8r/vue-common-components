@@ -28,7 +28,7 @@ const props = defineProps({
     required: false,
     default: null,
   },
-  tab: {
+  tabNum: {
     type: Number,
     default: -1,
   },
@@ -78,9 +78,9 @@ const onTabClicked = () => {
   tabItem.label = tabLabel.value;
   tabItem.disabled = props.tabItem?.disabled || (() => props.disabled);
   tabItem.href = tabHref.value;
-  tabItem.tab = props.tabItem?.tab;
-  if (!tabItem.tab && tabItem.tab !== 0) {
-    tabItem.tab = props.tab;
+  tabItem.tabNum = props.tabItem?.tabNum;
+  if (!tabItem.tabNum && tabItem.tabNum !== 0) {
+    tabItem.tabNum = props.tabNum;
   }
   emit('tab-selected', tabItem);
 };

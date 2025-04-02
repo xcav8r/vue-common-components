@@ -1,24 +1,19 @@
 import { TabItem, TabMap } from '@/types/custom-types';
 import { computed, ref, nextTick } from 'vue';
 
-const getTabsFromMap = (tabMap: TabMap) => {
+export const getTabsFromMap = (tabMap: TabMap) => {
   const tabs = Object.keys(tabMap).map(x => tabMap[x]);
-  tabs.sort((a, b) => (a.tab > b.tab ? 1 : a.tab < b.tab ? -1 : 0));
+  tabs.sort((a, b) => (a.tabNum > b.tabNum ? 1 : a.tabNum < b.tabNum ? -1 : 0));
   return tabs;
 };
 
-export const useTabMap = (tabMap: TabMap) => {
-  const localGetTabsFromMap = () => getTabsFromMap(tabMap);
-  return { getTabsFromMap: localGetTabsFromMap };
-};
-
-export const useTabs = (initialTabOrTabMap: number | TabMap) => {
+export const useTabs = (initialTabOrTabMap?: number | TabMap) => {
   let initialTab = typeof initialTabOrTabMap === 'number' ? initialTabOrTabMap : 999;
   if (typeof initialTabOrTabMap === 'object') {
     for (const key in initialTabOrTabMap) {
       const t = initialTabOrTabMap[key];
-      if (t.tab >= 0 && t.tab < initialTab) {
-        initialTab = t.tab;
+      if (t.tabNum >= 0 && t.tabNum < initialTab) {
+        initialTab = t.tabNum;
       }
     }
   }
@@ -33,25 +28,28 @@ export const useTabs = (initialTabOrTabMap: number | TabMap) => {
   });
   const reverse = ref(false);
 
-  const changeTab = (tab: number) => {
-    reverse.value = tab < tabRef.value;
-    nextTick(() => (tabRef.value = tab));
+  const changeTab = (tabNum: number) => {
+    reverse.value = tabNum < tabRef.value;
+    nextTick(() => (tabRef.value = tabNum));
   };
 
-  let tabNum = initialTab;
+  let tabNumCounter = initialTab;
   const createTab = (label: string, disabled?: () => boolean): TabItem => {
-    const tab = tabNum++;
-    const key = label.toLowerCase().replace(/\s/g, '-') + '-' + tab;
+    const tabNum = tabNumCounter++;
+    const key = label.toLowerCase().replace(/\s/g, '-') + '-' + tabNum;
     return {
       key,
-      tab,
+      tabNum,
       label,
       disabled,
     };
   };
 
+  const tabSlotName = (tabNum: number) => `tab-content-${tabNum}`;
+
   return {
     createTab,
+    tabSlotName,
     getTabsFromMap,
     currentTab,
     reverse,

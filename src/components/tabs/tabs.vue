@@ -2,26 +2,33 @@
   <div class="tabs position-relative">
     <ul class="nav" :class="tabClass">
       <slot name="headers">
-        <Tab
+        <v-tab
           v-for="item of tabs"
           :key="'header-' + item.key"
-          :active="item.tab === modelValue"
+          :active="item.tabNum === modelValue"
           :tab-item="item"
           :disabled="disabled || isTabDisabled(item)"
-          @tab-selected="onTabSelected($event.tab)"
+          @tab-selected="onTabSelected($event.tabNum)"
         />
       </slot>
     </ul>
-    <div class="tab-content-container w-100 h-100 overflow-hidden">
+    <div v-if="defaultSlots?.length > 0" class="tab-content-container w-100 h-100 overflow-hidden">
       <template v-for="(item, i) of defaultSlots" :key="'tab-content-item-' + i">
-        <TabContent
+        <v-tab-content
           class="w-100 h-100"
-          :active="modelValue === item.props.tab.tab"
+          :active="modelValue === item.props.value.tabNum"
           :reverse="reverse"
           :duration="duration"
         >
           <v-nodes :vnodes="item" />
-        </TabContent>
+        </v-tab-content>
+      </template>
+    </div>
+    <div v-else class="tab-content-container w-100 h-100 overflow-hidden">
+      <template v-for="item of tabs" :key="'tab-content-item-' + item.tabNum">
+        <v-tab-content class="w-100 h-100" :active="modelValue === item.tabNum" :reverse="reverse" :duration="duration">
+          <slot :name="'tab-content-' + item.tabNum"></slot>
+        </v-tab-content>
       </template>
     </div>
   </div>
@@ -30,10 +37,10 @@
 <script setup lang="ts">
 import { computed, PropType, useSlots } from 'vue';
 import { TabItem, TabMap } from '@/types/custom-types';
-import { useTabMap } from '@/composables/use-tabs';
+import { getTabsFromMap } from '@/composables/use-tabs';
 import VNodes from '@/components/v-nodes';
-import Tab from './tab.vue';
-import TabContent from './tab-content.vue';
+import VTab from './tab.vue';
+import VTabContent from './tab-content.vue';
 
 const props = defineProps({
   tabMap: {
@@ -82,10 +89,7 @@ const onTabSelected = (tab: number) => {
   emit('update:modelValue', tab);
 };
 
-const tabs = computed(() => {
-  const { getTabsFromMap } = useTabMap(props.tabMap as any);
-  return getTabsFromMap();
-});
+const tabs = computed(() => getTabsFromMap(props.tabMap));
 
 const slots: any = useSlots();
 const defaultSlots = computed(() => slots.default?.call(this) || []);
@@ -93,7 +97,7 @@ const defaultSlots = computed(() => slots.default?.call(this) || []);
 
 <style lang="scss">
 .tabs {
-  .tab-content-container {
+  .tab-item-container {
     display: flex;
   }
 }

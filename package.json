@@ -17,7 +17,7 @@
     "url": "walts81/vue-common-components"
   },
   "scripts": {
-    "dev": "vite -c vite.config.dev.ts",
+    "dev": "vite -c vite.config.dev.ts --port 5173 --host",
     "build": "rimraf dist && vue-tsc && vite build",
     "postversion": "git push && git push --tags",
     "version-patch": "npm version patch -m \"updated version to %s\"",

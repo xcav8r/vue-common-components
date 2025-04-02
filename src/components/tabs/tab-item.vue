@@ -7,7 +7,7 @@ import { PropType } from 'vue';
 import { TabItem } from '@/types/custom-types';
 
 defineProps({
-  tab: {
+  value: {
     type: Object as PropType<TabItem>,
     required: true,
   },

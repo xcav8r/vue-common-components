@@ -11,7 +11,7 @@ export type TabItem = {
   label: string;
   disabled?: () => boolean;
   href?: string;
-  tab: number;
+  tabNum: number;
 };
 export type SelectOption = {
   key: string;
